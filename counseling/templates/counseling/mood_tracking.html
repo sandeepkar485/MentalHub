@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .mood-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(240, 147, 251, 0.3);
+    text-align: center;
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .form-card p {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-card label {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .form-card input,
+  .form-card select,
+  .form-card textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-card input:focus,
+  .form-card select:focus,
+  .form-card textarea:focus {
+    outline: none;
+    border-color: #f093fb;
+    box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.1);
+  }
+
+  .btn-add {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    margin-top: 1rem;
+  }
+
+  .btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(240, 147, 251, 0.5);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+    border-left: 4px solid #f093fb;
+  }
+
+  .mood-entry {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .mood-entry:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  .mood-date {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mood-date::before {
+    content: '📅';
+  }
+
+  .mood-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    background: linear-gradient(135deg, #f093fb20, #f5576c20);
+    border-radius: 25px;
+    font-weight: 600;
+    color: #c41d5c;
+    margin-bottom: 0.8rem;
+  }
+
+  .mood-rating::before {
+    content: '⭐';
+    font-size: 1.2rem;
+  }
+
+  .mood-note {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .empty-state::before {
+    content: '😊';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state p {
+    color: #718096;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+</style>
+
+<div class="container mt-4 mood-container">
+  <div class="page-header">
+    <h2>😊 Mood Tracker</h2>
+    
+  </div>
+
+  <div class="form-card">
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary btn-add">Add Mood Entry</button>
+    </form>
+  </div>
+
+  <h4 class="section-title mt-4">📊 History</h4>
+  <div>
+    {% for e in entries %}
+      <div class="mood-entry">
+        <div class="mood-date">{{ e.date }}</div>
+        <div class="mood-rating">Rating: {{ e.rating }}</div>
+        {% if e.note %}
+          <div class="mood-note">{{ e.note }}</div>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <p>No entries yet. Start tracking your mood today!</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}Home · MentalHub{% endblock %}
+{% block content %}
+
+<style>
+    /* ----------- GLOBAL STYLES ---------- */
+    .section-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+    .section-underline {
+        width: 70px;
+        height: 4px;
+        border-radius: 6px;
+        margin-top: .4rem;
+        background: linear-gradient(90deg, #6a6eea, #8a48c1);
+    }
+
+    /* ----------- HERO SECTION ---------- */
+    .hero {
+        background: linear-gradient(135deg, #6a6eea 0%, #8b48c2 100%);
+        border-radius: 25px;
+        padding: 4rem 2rem;
+        color: #fff;
+        text-align: center;
+        margin-top: 1.5rem;
+        box-shadow: 0 15px 38px rgba(130, 70, 200, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    .hero::before {
+        content:"";
+        position:absolute;
+        top:-80px;
+        right:-80px;
+        width:220px;
+        height:220px;
+        background:rgba(255,255,255,.14);
+        border-radius:50%;
+        filter:blur(30px);
+    }
+    .hero h1 {
+        font-size: 2.7rem;
+        font-weight: 800;
+    }
+    .hero p {
+        margin-top: .6rem;
+        font-size: 1.2rem;
+        opacity: .92;
+    }
+
+    /* ----------- FEATURES SECTION ---------- */
+    .features {
+        margin-top: 3rem;
+    }
+    .feature-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+        transition: .3s ease;
+        border: 1px solid #f1f1f1;
+        height: 100%;
+    }
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(0,0,0,.1);
+    }
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: .8rem;
+    }
+    .feature-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+    .feature-text {
+        color: #4a5568;
+        font-size: .95rem;
+        margin-top: .4rem;
+        line-height: 1.5;
+    }
+
+    /* ----------- RESOURCE CARDS ---------- */
+    .resource-wrapper {
+        margin-top: 2rem;
+    }
+    .resource-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 1.6rem 1.4rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: 0.3s ease;
+        height: 100%;
+        border: 1px solid #f0f0f0;
+    }
+    .resource-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+    }
+    .resource-card h5 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: .7rem;
+        color: #303447;
+    }
+    .resource-card p {
+        font-size: .95rem;
+        color: #4a5568;
+        line-height: 1.6;
+    }
+    .read-btn {
+        margin-top: 1rem;
+        background: linear-gradient(135deg, #6a6eea 0%, #8a48c1 100%);
+        border: none;
+        border-radius: 30px;
+        padding: .5rem 1.4rem;
+        color: #fff;
+        font-weight: 500;
+        box-shadow: 0 6px 14px rgba(130, 90, 205, 0.3);
+        transition:.3s;
+    }
+    .read-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(130, 90, 205, 0.45);
+    }
+
+    /* ----------- CTA ---------- */
+    .cta {
+        background: linear-gradient(135deg, #8b48c1 0%, #6a6eea 100%);
+        padding: 3rem;
+        border-radius: 20px;
+        text-align: center;
+        margin: 4rem 0;
+        color: white;
+        box-shadow: 0 12px 30px rgba(100, 60, 180, 0.25);
+    }
+    .cta h2 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    .cta-btn {
+        margin-top: 1rem;
+        background: #fff;
+        color: #6a6eea;
+        font-weight: bold;
+        padding: .6rem 1.8rem;
+        border-radius: 30px;
+        border: none;
+        transition:.3s;
+        box-shadow:0 6px 20px rgba(255,255,255,0.3);
+    }
+    .cta-btn:hover {
+        transform: translateY(-2px);
+        background:#f0f0f0;
+    }
+</style>
+
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Welcome to MentalHub 🌿</h1>
+        <p>Your space for mental wellness, guidance, & daily positivity.</p>
+    </div>
+
+
+    <!-- FEATURE SECTION -->
+    <div class="features">
+        <h3 class="section-title">What We Offer</h3>
+        <div class="section-underline"></div>
+
+        <div class="row mt-4">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-title">Book Counseling</div>
+                    <div class="feature-text">Connect with certified counselors confidentially.</div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">😊</div>
+                    <div class="feature-title">Mood Tracking</div>
+                    <div class="feature-text">Track emotions, understand your patterns, feel better.</div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-title">Wellness Resources</div>
+                    <div class="feature-text">Read helpful guides for stress, anxiety & student life.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- LATEST RESOURCES -->
+    <div class="mt-5">
+        <h3 class="section-title">Latest Resources</h3>
+        <div class="section-underline"></div>
+    </div>
+
+    <div class="row resource-wrapper">
+        {% for r in resources %}
+            <div class="col-md-4 mb-4">
+                <div class="resource-card">
+                    <h5>{{ r.title }}</h5>
+                    <p>{{ r.body|truncatechars:140 }}</p>
+                    <a href="{% url 'counseling:resources_detail' r.id %}" class="btn btn-sm btn-primary btn-read">Read</a>
+                </div>
+            </div>
+        {% empty %}
+        <div class="col-12 text-center mt-4">
+            <p>No resources yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- CTA SECTION -->
+    <div class="cta">
+        <h2>Need help or guidance?</h2>
+        <p class="mt-2">You’re not alone. Book a counseling session with MentalHub experts.</p>
+        <a href="{% url 'counseling:book' %}">
+            <button class="cta-btn">Book Appointment</button>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

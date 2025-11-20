@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Logged Out{% endblock %}
+
+{% block content %}
+<style>
+  .logout-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  .logout-container {
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .logout-card {
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border: none;
+  }
+
+  .logout-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 3rem 2rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .logout-icon::before {
+    content: '👋';
+    display: block;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: wave 2s ease-in-out infinite;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-20deg); }
+  }
+
+  .logout-body {
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .logout-body h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 1rem;
+  }
+
+  .logout-body p {
+    color: #718096;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .btn-login-again {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-login-again:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    color: white;
+    text-decoration: none;
+  }
+
+  .goodbye-message {
+    background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-top: 1.5rem;
+  }
+
+  .goodbye-message p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #4a5568;
+  }
+</style>
+
+<div class="logout-wrapper">
+  <div class="container logout-container">
+    <div class="card logout-card">
+      <div class="logout-icon"></div>
+      
+      <div class="logout-body">
+        <h3>You've Been Logged Out</h3>
+        <p>Thank you for using MentalHub. We hope to see you again soon!</p>
+
+        <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-login-again">
+          🔐 Login Again
+        </a>
+
+        <div class="goodbye-message">
+          <p>💙 Remember, your mental health matters. Take care of yourself!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

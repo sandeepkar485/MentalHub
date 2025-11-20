@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .resources-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(79, 172, 254, 0.3);
+    text-align: center;
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .search-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .search-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+  }
+
+  .btn-search {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    color: white;
+  }
+
+  .btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+  }
+
+  .resource-item {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resource-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+    text-decoration: none;
+  }
+
+  .resource-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #4facfe, #00f2fe);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .resource-item:hover::before {
+    transform: scaleY(1);
+  }
+
+  .resource-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .resource-title::before {
+    content: '📚';
+    font-size: 1.3rem;
+  }
+
+  .resource-body {
+    color: #4a5568;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .read-more {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: #4facfe;
+    display: inline-block;
+  }
+
+  .read-more:hover {
+    text-decoration: underline;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .empty-state::before {
+    content: '🔍';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+</style>
+
+<div class="container mt-4 resources-container">
+
+  <div class="page-header">
+    <h2>📖 Mental Health Resources</h2>
+  </div>
+
+  <div class="search-card">
+    <form method="get" class="search-form mb-3">
+      <input 
+        type="text" 
+        name="q" 
+        class="search-input" 
+        placeholder="Search for mental health resources..." 
+        value="{{ q }}"
+      >
+      <button class="btn btn-secondary btn-search">🔍 Search</button>
+    </form>
+  </div>
+
+  <div>
+    {% for r in resources %}
+
+<a href="{% url 'counseling:resources_detail' r.id %}" class="resource-item">
+        <h5 class="resource-title">{{ r.title }}</h5>
+        <p class="resource-body">{{ r.body|truncatechars:200 }}</p>
+        <span class="read-more">Read More →</span>
+      </a>
+
+    {% empty %}
+      <div class="empty-state">
+        <p>No resources found. Try a different search term.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

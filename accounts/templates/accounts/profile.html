@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .profile-container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(67, 233, 123, 0.3);
+    text-align: center;
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .page-header::before {
+    content: '👤';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: none;
+  }
+
+  .profile-card p {
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-card label {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .profile-card input,
+  .profile-card select,
+  .profile-card textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .profile-card input:focus,
+  .profile-card select:focus,
+  .profile-card textarea:focus {
+    outline: none;
+    border-color: #43e97b;
+    box-shadow: 0 0 0 3px rgba(67, 233, 123, 0.1);
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4);
+    margin-top: 1rem;
+    color: white;
+  }
+
+  .btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 233, 123, 0.5);
+  }
+
+  .profile-info {
+    background: #f7fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #43e97b;
+  }
+
+  .profile-info p {
+    margin: 0;
+    color: #4a5568;
+    line-height: 1.6;
+  }
+</style>
+
+<div class="container mt-4 profile-container">
+  <div class="page-header">
+    <h2>My Profile</h2>
+  </div>
+  
+  <div class="profile-card">
+    <div class="profile-info">
+      <p>💡 Update your profile information below to personalize your MentalHub experience.</p>
+    </div>
+    
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-success btn-save">💾 Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}MentalHub{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Load MAIN CSS (correct position) -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+<!-- ================= NAVBAR ================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand brand" href="{% url 'home' %}">MentalHub</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <!-- LEFT MENU -->
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="{% url 'counseling:resources' %}">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'counseling:book' %}">Book</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'counseling:mood_tracker' %}">Mood</a></li>
+      </ul>
+
+      <!-- RIGHT SIDE AUTH -->
+      <ul class="navbar-nav ml-auto">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">Logout</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">Sign up</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+        {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- ================== PAGE CONTENT ================= -->
+{% block content %}{% endblock %}
+
+
+<!-- ================== FOOTER ================= -->
+<footer>
+  <div class="container text-center mt-5 mb-3">
+    <small>© {{ now.year }} MentalHub — Confidential support for students • If urgent, contact emergency services.</small>
+  </div>
+</footer>
+
+
+<!-- JS FILES -->
+<script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

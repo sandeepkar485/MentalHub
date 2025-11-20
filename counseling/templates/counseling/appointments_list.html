@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .appointments-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    text-align: center;
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .appointment-item {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1.8rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .appointment-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #667eea, #764ba2);
+  }
+
+  .appointment-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  .appointment-time {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .appointment-time::before {
+    content: '🕐';
+    font-size: 1.3rem;
+  }
+
+  .appointment-status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 1rem;
+  }
+
+  .status-confirmed {
+    background: #c6f6d5;
+    color: #22543d;
+  }
+
+  .status-pending {
+    background: #fef3c7;
+    color: #78350f;
+  }
+
+  .status-cancelled {
+    background: #fed7d7;
+    color: #742a2a;
+  }
+
+  .appointment-duration {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  .appointment-notes {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    color: #4a5568;
+    line-height: 1.6;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .empty-state::before {
+    content: '📅';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state p {
+    color: #718096;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+</style>
+
+<div class="container mt-4 appointments-container">
+  <div class="page-header">
+    <h2>📋 My Appointments</h2>
+  </div>
+
+  <div>
+    {% for a in appts %}
+      <div class="appointment-item">
+        <div class="appointment-time">
+          {{ a.scheduled_at }}
+          <span class="appointment-status status-{{ a.status|lower }}">{{ a.status }}</span>
+        </div>
+        <div class="appointment-duration">⏱️ Duration: {{ a.duration_minutes }} minutes</div>
+        {% if a.notes %}
+          <div class="appointment-notes">
+            <strong>Notes:</strong> {{ a.notes }}
+          </div>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <p>No appointments yet.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
